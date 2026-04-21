@@ -18,17 +18,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Upload index.html to temporary directory
+      - name: Upload index.nginx-debian.html to temporary directory
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT }}
-          source: index.html
+          source: index.nginx-debian.html
           target: /tmp/site-deploy
 
-      - name: Replace /var/www/html/index.html
+      - name: Replace /var/www/html/index.nginx-debian.html
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.SSH_HOST }}
@@ -36,4 +36,4 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT }}
           script: |
-            sudo install -m 644 /tmp/site-deploy/index.html /var/www/html/index.html
+            sudo install -m 644 /tmp/site-deploy/index.nginx-debian.html /var/www/html/index.nginx-debian.html
