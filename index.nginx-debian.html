@@ -1,12 +1,184 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Landing</title>
+  <title>Elegant Static Landing</title>
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --bg-accent: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --card-border: rgba(148, 163, 184, 0.25);
+      --shadow: 0 24px 48px rgba(2, 6, 23, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(1200px 700px at 20% 10%, #334155 0%, transparent 55%),
+        radial-gradient(1000px 600px at 85% 90%, #0ea5e9 0%, transparent 45%),
+        linear-gradient(135deg, var(--bg-main), var(--bg-accent));
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .page {
+      width: min(980px, 100%);
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 56px 56px 32px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 18px 0 14px;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 720px;
+      color: var(--text-muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      line-height: 1.65;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #082f49;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(148, 163, 184, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding: 0 56px 56px;
+    }
+
+    .feature {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .feature h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--text-muted);
+      line-height: 1.5;
+      font-size: 0.96rem;
+    }
+
+    @media (max-width: 840px) {
+      .hero {
+        padding: 40px 24px 24px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+        padding: 0 24px 32px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>Сайт успешно деплоится через GitHub Actions</h1>
-  <p>Обнови этот файл и запушь в master, чтобы увидеть изменения на сервере.</p>
+  <main class="page">
+    <section class="hero">
+      <span class="badge">Live deploy with GitHub Actions</span>
+      <h1>Fast, clean, and beautiful static page</h1>
+      <p class="lead">
+        This landing page is intentionally simple, elegant, and deployment-friendly.
+        Edit <code>index.nginx-debian.html</code>, push to <code>master</code>, and your server
+        updates automatically.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#">Get Started</a>
+        <a class="btn btn-secondary" href="#">Learn More</a>
+      </div>
+    </section>
+    <section class="features">
+      <article class="feature">
+        <h3>Modern look</h3>
+        <p>Gradient background, glass-like panel, and soft shadows with no frameworks.</p>
+      </article>
+      <article class="feature">
+        <h3>Responsive layout</h3>
+        <p>The page adapts from desktop to mobile using lightweight CSS only.</p>
+      </article>
+      <article class="feature">
+        <h3>Easy to maintain</h3>
+        <p>Single-file structure keeps updates straightforward for quick CI/CD loops.</p>
+      </article>
+    </section>
+  </main>
 </body>
 </html>
